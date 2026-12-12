@@ -22,8 +22,8 @@ Which ACC men's basketball teams are as good as their records, and which ones ha
 
 | What | Link |
 |------|------|
-| Live API | https://TODO.pythonanywhere.com |
-| API docs (all five routes) | https://TODO.pythonanywhere.com/docs |
+| Live API | https://eviemcmahan.pythonanywhere.com |
+| API docs (all five routes) | https://eviemcmahan.pythonanywhere.com/docs |
 | Presentation video (8 min or less) | TODO |
 | Slides | TODO (or `slides/`) |
 
