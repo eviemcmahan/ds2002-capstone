@@ -71,7 +71,7 @@ All tables use primary keys and are loaded with `INSERT OR REPLACE`, so rerunnin
 
 ## API routes
 
-Base URL: `https://TODO.pythonanywhere.com`
+Base URL: `https://eviemcmahan.pythonanywhere.com/`
 
 | Route | Returns |
 |-------|---------|
