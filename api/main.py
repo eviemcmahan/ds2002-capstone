@@ -175,3 +175,28 @@ def leaders(stat: str):
         """,
         (LEADERS_SHOWN,),
     )
+
+@app.get("/predictions")
+def predictions():
+    """Every game after our first ratings snapshot, with the favorite from the newest snapshot dated before the game and the winner."""
+    return _query(
+        """
+        WITH g AS (
+            SELECT games.*,
+                   (SELECT MAX(snapshot_date) FROM ratings
+                    WHERE snapshot_date < games.game_date) AS snapshot_used -- Newest snapshot dated strictly before the game
+            FROM games
+            WHERE game_date > (SELECT MIN(snapshot_date) FROM ratings) -- Only games after our first snapshot
+              AND both_rated = 1 -- Both teams need a rating to pick a favorite
+        )
+        SELECT g.game_id, g.game_date, g.snapshot_used, g.home_team, g.away_team, g.home_pts, g.away_pts,
+               ROUND(rh.barthag, 3) AS home_barthag, ROUND(ra.barthag, 3) AS away_barthag,
+               CASE WHEN rh.barthag > ra.barthag THEN g.home_team ELSE g.away_team END AS favorite,
+               CASE WHEN g.home_pts > g.away_pts THEN g.home_team ELSE g.away_team END AS winner,
+               (rh.barthag > ra.barthag) = (g.home_pts > g.away_pts) AS favorite_won -- 1 if the higher Barthag won
+        FROM g
+        JOIN ratings rh ON rh.espn_id = g.home_id AND rh.snapshot_date = g.snapshot_used
+        JOIN ratings ra ON ra.espn_id = g.away_id AND ra.snapshot_date = g.snapshot_used
+        ORDER BY g.game_date, g.game_id
+        """
+    )
