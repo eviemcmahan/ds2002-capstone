@@ -97,24 +97,24 @@ Virginia (11-1, 2nd in efficiency margin at 27.3) and Duke (8-2, 1st at 28.2, ag
 ### 1. The crosswalk
 *Which names failed to match, how did you fix them, and what would have happened to your answers if one ACC school had gone unmatched?*
 
-TODO
+Our automatic first pass matched 156 of the 167 teams in our ESPN games to Torvik, and the 11 that failed were mostly nicknames or abbreviations, such as UConn for Connecticut and Ole Miss for Mississippi. We fixed 10 of them by hand with a manual_fixes dictionary, and only Adams State is still unmatched because it is a Division II school with no Torvik rating. Miami was the only ACC school that failed, because Torvik writes it as Miami FL. We added assertions that all 18 ACC schools are matched and that no two ESPN teams point to the same Torvik row. If Miami had gone unmatched without those checks, the JOIN in Q1, Q2, and Q4 would have quietly dropped it and our tables would have shown only 17 ACC teams. Since Miami has the 3rd best efficiency margin in the ACC (26.8), every team below it would have moved up a spot, and Boston College would have fallen below our 7-spot cutoff in Finding 1.
 
 ### 2. A pipeline decision
 *Choose one decision, such as how you handled unrated opponents, how you estimated possessions, or how you assigned game dates. What else could you have done, and how might your results have changed?*
 
-TODO
+We converted every ESPN start time from UTC to Eastern before taking the date, which changed the game date for 130 of our 205 games. The simplest alternative would have been to use the UTC date directly. In Q6 we use the newest snapshot dated strictly before the game, so with UTC dates a night game could be paired with a snapshot from that same day. Since we only stored the date of each download and not the time, that rating could already include the result. This would most likely have made the favorite look more accurate than our 73.7%. Another option would have been to save the exact time of each Torvik download and compare it with each game's start time.
 
 ### 3. Trust
 *If your pipeline ran automatically every morning for the rest of the season, what would break first, and how would you find out?*
 
-TODO
+We think the crosswalk would break first, and we probably wouldn't notice right away. Our assertions only check the 18 ACC schools, so a new non-conference or postseason opponent with an unmatched name would be left without a rating, just like Adams State. Its games would get both_rated = 0 and quietly drop out of Q2 and Q6. We would only find out by noticing that the count of unmatched teams in our decision log had gone up from 1. The Torvik pull is the next weak point, since pull_torvik saves whatever the site returns, so an error page would stop the notebook at our 365-team check and we would have to delete the bad file by hand. The API could also fall behind our notebook without any error, because it only changes when we upload a new acc.db to PythonAnywhere.
 
 ### 4. Your numbers and Torvik's
 *Describe a place where your own calculation and Torvik's rating told different stories. Which did you believe, and why?*
 
-TODO
+Louisville is where our numbers and Torvik's disagree the most. Our raw efficiency margin for Louisville is only 10.9 points per 100 possessions, while Torvik's adjusted margin is 23.5, the 4th best in the ACC, giving a gap of -12.6 that is by far the largest in our Q4 table. We believed Torvik's number, because our raw margin treats every opponent the same and Louisville has played the toughest schedule in the ACC (0.725 average opponent Barthag). Across all 18 teams, the correlation between schedule strength and the raw-minus-adjusted gap was -0.83, so Louisville fits the same pattern as Syracuse in the other direction. Torvik's ratings also held up in Q6, where the favorite won 70 of 95 games. Our raw number is still useful, since it shows that Louisville has not beaten teams by as much as its rating suggests.
 
 ### 5. Teamwork
 *How did your team divide the work, and what would you change with another week?*
 
-TODO
+We split the work by stage of the pipeline. Evie pulled the Torvik CSVs, built the crosswalk, and wrote and deployed the API, including the /predictions route. Honor pulled the ESPN data, built team_games and player_games, estimated possessions, and built the presentation. Julia designed the acc.db schema, wrote the SQL for Q1 to Q6, made the charts, and kept the decision log, making chart 4 through the live API since the chart 4 maker couldn't be the API author. With another week, we would start saving Torvik snapshots earlier, since our first was November 23rd and the 110 games before then could not be tested in Q6. We would also save the time of each download and add a crosswalk assertion so that a new unmatched opponent stops the notebook.
