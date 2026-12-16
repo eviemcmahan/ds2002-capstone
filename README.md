@@ -45,6 +45,7 @@ External API used: **ESPN public site API**, base URL: `https://site.api.espn.co
 ├── README.md             Reflection is included in this file
 ├── notebook.ipynb        Final team notebook (pipeline, SQL, charts, decision log)
 ├── acc.db                SQLite database that the answers and the API refer to
+├── slides.pdf            Final slide presentation
 ├── api/
 │   ├── main.py           FastAPI app deployed on PythonAnywhere
 │   └── requirements.txt  Packages for the API
