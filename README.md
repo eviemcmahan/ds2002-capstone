@@ -26,7 +26,7 @@ We built a data pipeline that combines Bart Torvik's daily team ratings with gam
 | Live API | https://eviemcmahan.pythonanywhere.com |
 | API docs (all routes) | https://eviemcmahan.pythonanywhere.com/docs |
 | Presentation video (8 min or less) | TODO |
-| Slides | TODO (or `slides/`) |
+| Slides | https://github.com/eviemcmahan/ds2002-capstone/blob/main/slides.pdf |
 
 ## Data
 
